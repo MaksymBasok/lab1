@@ -42,8 +42,7 @@ App
                   ├─ TodoList
                   │  └─ TodoItem (optimistic UI)
                   └─ TodoPagination (Redux page)
-::contentReference[oaicite:0]{index=0}
-
+```
 
 
 ---
