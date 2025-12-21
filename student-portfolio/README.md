@@ -1,73 +1,162 @@
-# React + TypeScript + Vite
+# Student Portfolio — React SPA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🎯 Мета проєкту
+Створити односторінковий React-застосунок, який демонструє роботу з:
+- сучасною UI-бібліотекою
+- глобальним state management
+- роутингом
+- темною / світлою темою
+- рефакторингом Todo List
 
-Currently, two official plugins are available:
+## 🛠️ Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 18 + TypeScript
+- Vite
+- shadcn/ui + Tailwind CSS
+- Redux Toolkit
+- React Router v6
+- Axios
+---
 
-## React Compiler
+## 🧩 Component (UI) Tree *
+![Component Tree Diagram](src/assets/diagram.drawio.png)
+App
+└─ Provider (Redux)
+└─ ThemeProvider (Context + localStorage)
+└─ RouterProvider
+└─ Layout
+├─ Navbar
+│ ├─ Navigation Links
+│ └─ ThemeToggle
+└─ Outlet
+├─ HomePage
+├─ PersonalPage
+├─ Lab1Page (local state)
+├─ Lab2Page (props-based components)
+└─ TodoPage (container)
+├─ TodoForm (local input → addTodoAsync)
+├─ TodoFilter (Redux filterMode)
+├─ TodoList
+│ └─ TodoItem (optimistic UI)
+└─ TodoPagination (Redux page)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🏗️ Архітектурні рішення *
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Загальна структура
+src/
+├─ app/ # store, hooks, router, layout
+├─ components/ # shared UI + Navbar
+├─ features/ # feature-based modules (todos)
+├─ pages/ # route pages
+├─ theme/ # ThemeContext
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### State Management
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Глобальний Redux Store:
+- `src/app/store.ts`
+- feature slice: `src/features/todos/todosSlice.ts`
+- async logic: `todosThunks.ts`
+- selectors: `selectors.ts`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **Redux Toolkit**
+- Глобальний стан:
+  - todos
+  - pagination
+  - filters
+- Локальний state:
+  - input у TodoForm
+  - useState у Lab1Page
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Асинхронність
+- `createAsyncThunk`
+- API через `axios`
+- optimistic UI для TodoItem
+
+---
+
+## 🎨 Вибір UI-бібліотеки *
+
+### shadcn/ui
+Причини вибору:
+- React + TypeScript template
+- Tailwind CSS
+- Повна кастомізація
+- Немає залежності від Next.js
+
+Використано:
+- Button
+- Input
+- Card
+- Tabs
+- Checkbox
+
+---
+
+## 🌗 Теми (Dark / Light Mode) *
+
+Реалізовано через **React Context API**:
+- `ThemeProvider`
+- збереження теми в `localStorage`
+- додавання класу `dark` до `<html>`
+- перемикач `ThemeToggle` у Navbar
+
+---
+
+## 🧪 Todo List (рефакторинг) *
+
+Було:
+- локальний `useState`
+- стандартні HTML-теги
+
+Стало:
+- глобальний Redux Store
+- shadcn/ui компоненти
+- async API
+- pagination, filters, search
+- optimistic UI
+
+---
+
+## 🔄 Асинхронні запити
+
+- Запити виконуються через `createAsyncThunk`
+- API клієнт: `features/todos/api.ts`
+- Тригери:
+  - `fetchTodos` — тригериться при відкритті TodoPage (useEffect)
+  - `addTodoAsync` — з TodoForm
+  - `toggleTodoAsync` — з TodoItem
+  - `deleteTodoAsync` — з TodoItem
+
+  ## 📌 Примітки
+
+- Проєкт реалізовано у стилі feature-based architecture
+- Компоненти не знають про API напряму
+- Бізнес-логіка ізольована в Redux
+- UI максимально декларативний
+
+
+## ⚠️ Проблеми та рішення *
+
+### 1. Локальний vs глобальний state
+**Рішення:** винесено Todo у Redux Toolkit
+
+### 2. Асинхронні затримки
+**Рішення:** optimistic UI + локальні редʼюсери
+
+### 3. Теми без Next.js
+**Рішення:** власний ThemeProvider (Context API)
+
+### 4. Архітектурний хаос
+**Рішення:** feature-based структура
+
+---
+
+## 🚀 Деплой
+Готово до деплою на:
+- Vercel
+- Netlify
+- AWS Amplify
