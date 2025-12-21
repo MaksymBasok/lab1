@@ -50,12 +50,14 @@ App
 ## 🏗️ Архітектурні рішення *
 
 ### Загальна структура
+```
 src/
 ├─ app/ # store, hooks, router, layout
 ├─ components/ # shared UI + Navbar
 ├─ features/ # feature-based modules (todos)
 ├─ pages/ # route pages
 ├─ theme/ # ThemeContext
+```
 
 
 ### State Management
@@ -160,7 +162,4 @@ src/
 ---
 
 ## 🚀 Деплой
-Готово до деплою на:
-- Vercel
-- Netlify
-- AWS Amplify
+https://react-labs-37j4.vercel.app/
