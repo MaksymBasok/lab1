@@ -19,26 +19,31 @@
 ---
 
 ## 🧩 Component (UI) Tree *
+
 ![Component Tree Diagram](src/assets/diagram.drawio.png)
+
+```text
 App
 └─ Provider (Redux)
-└─ ThemeProvider (Context + localStorage)
-└─ RouterProvider
-└─ Layout
-├─ Navbar
-│ ├─ Navigation Links
-│ └─ ThemeToggle
-└─ Outlet
-├─ HomePage
-├─ PersonalPage
-├─ Lab1Page (local state)
-├─ Lab2Page (props-based components)
-└─ TodoPage (container)
-├─ TodoForm (local input → addTodoAsync)
-├─ TodoFilter (Redux filterMode)
-├─ TodoList
-│ └─ TodoItem (optimistic UI)
-└─ TodoPagination (Redux page)
+   └─ ThemeProvider (Context + localStorage)
+      └─ RouterProvider
+         └─ Layout
+            ├─ Navbar
+            │  ├─ Navigation Links
+            │  └─ ThemeToggle
+            └─ Outlet
+               ├─ HomePage
+               ├─ PersonalPage
+               ├─ Lab1Page (local state)
+               ├─ Lab2Page (props-based components)
+               └─ TodoPage (container)
+                  ├─ TodoForm (local input → addTodoAsync)
+                  ├─ TodoFilter (Redux filterMode)
+                  ├─ TodoList
+                  │  └─ TodoItem (optimistic UI)
+                  └─ TodoPagination (Redux page)
+::contentReference[oaicite:0]{index=0}
+
 
 
 ---
